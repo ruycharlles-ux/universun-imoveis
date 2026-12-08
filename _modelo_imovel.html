@@ -5,8 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{{TITULO}} | Universun Imóveis</title>
   <meta name="description" content="{{TITULO}} – {{LOCAL}}. {{PRECO}}. Universun Imóveis, CRECI-MG 59388." />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Universun Imóveis" />
+  <meta property="og:locale" content="pt_BR" />
   <meta property="og:title" content="{{TITULO}} – {{PRECO}}" />
-  <meta property="og:image" content="{{FOTO1}}" />
+  <meta property="og:description" content="{{TITULO}} em {{LOCAL}} por {{PRECO}}. Fale com a Universun Imóveis, CRECI-MG 59388." />
+  <meta property="og:url" content="{{CANONICAL}}" />
+  <meta property="og:image" content="{{OG_IMAGE}}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="{{CANONICAL}}" />
+  <link rel="icon" href="logo.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -88,5 +98,6 @@
     document.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') mostrar(atual - 1); if (e.key === 'ArrowRight') mostrar(atual + 1); });
     mostrar(0);
   </script>
+{{JSONLD}}
 </body>
 </html>

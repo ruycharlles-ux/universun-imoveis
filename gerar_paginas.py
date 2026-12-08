@@ -2,6 +2,7 @@
 import json, urllib.parse
 WA="5538999643928"
 CDN="https://imgs1.cdn-imobibrasil.com.br/imagens/imoveis/"
+SITE="https://www.universunimoveis.com/"
 imoveis=[
  dict(slug="sala-comercial-edificio-athenas", codigo="202505",
   titulo="Sala Comercial 603 – Edifício Athenas", local="Centro · Montes Claros – MG",
@@ -10,7 +11,8 @@ imoveis=[
   desc=["Sala comercial no 6º andar do Edifício Athenas (Athenas Max Center), no Centro de Montes Claros.",
         "São 53 m² privativos com divisória em drywall que cria uma recepção/sala de espera independente, além de banheiro privativo. Ideal para consultório, escritório de advocacia, contabilidade ou investimento para locação."],
   itens=["Divisória em drywall para recepção","Banheiro privativo","6º andar","Localização central"],
-  fotos=[f"fotos/sala-athenas/sala-603-{i:02d}.jpg" for i in [2,1]+list(range(3,16))]),
+  fotos=[f"fotos/sala-athenas/sala-603-{i:02d}.jpg" for i in [2,1]+list(range(3,16))],
+  og="https://www.universunimoveis.com/fotos/sala-athenas/sala-603-02.jpg"),
  dict(slug="lote-terras-alphaville", codigo="202503",
   titulo="Lote em Condomínio Fechado – Terras Alphaville", local="Residencial Terras Alphaville · Montes Claros – MG",
   preco="R$ 260.000", preco_de="R$ 300.000", desconto="13%", tipo="Lote em condomínio",
@@ -18,7 +20,8 @@ imoveis=[
   desc=["Lote de 334,80 m² no Residencial Terras Alphaville, condomínio fechado em Montes Claros.",
         "Oportunidade para construir sua casa de médio ou alto padrão dentro de condomínio fechado, ou para investir."],
   itens=["Condomínio fechado","334,80 m² de área total"],
-  fotos=[CDN+"202503162231542312.jpg",CDN+"202503162232032728.jpg"]),
+  fotos=[CDN+"202503162231542312.jpg",CDN+"202503162232032728.jpg"],
+  og=CDN+"202503162231542312.jpg"),
 ]
 tpl=open("_modelo_imovel.html",encoding="utf-8").read()
 for im in imoveis:
@@ -35,5 +38,27 @@ for im in imoveis:
       .replace("{{CODIGO}}",im["codigo"]).replace("{{TIPO}}",im["tipo"]).replace("{{SPECS}}",specs).replace("{{DESC}}",desc)
       .replace("{{ITENS}}",itens).replace("{{THUMBS}}",thumbs).replace("{{FOTO1}}",im["fotos"][0])
       .replace("{{FOTOS_JSON}}",json.dumps(im["fotos"])).replace("{{WA}}",wa))
-    open(f"imovel-{im['slug']}.html","w",encoding="utf-8").write(html)
+
+    # --- SEO: canonical, imagem absoluta e dados estruturados ---
+    canonical = SITE + f"imovel-{im['slug']}.html"
+    og_image = im["og"]
+    jsonld = json.dumps({
+        "@context": "https://schema.org",
+        "@type": "RealEstateListing",
+        "name": im["titulo"],
+        "url": canonical,
+        "description": " ".join(im["desc"]),
+        "image": og_image,
+        "offers": {"@type": "Offer", "price": im["preco"].replace("R$ ", "").replace(".", ""),
+                   "priceCurrency": "BRL", "availability": "https://schema.org/InStock"},
+        "broker": {"@type": "RealEstateAgent", "name": "Universun Imóveis",
+                   "telephone": "+5538999643928", "url": SITE},
+        "address": {"@type": "PostalAddress", "addressLocality": "Montes Claros",
+                    "addressRegion": "MG", "addressCountry": "BR"},
+        "floorSize": {"@type": "QuantitativeValue",
+                      "value": im["specs"][0][1].replace(" m²", "").replace(",", "."), "unitCode": "MTK"},
+    }, ensure_ascii=False)
+    html = (html.replace("{{CANONICAL}}", canonical).replace("{{OG_IMAGE}}", og_image)
+               .replace("{{JSONLD}}", f'<script type="application/ld+json">\n{jsonld}\n</script>'))
+    open(f"imovel-{im['slug']}.html", "w", encoding="utf-8").write(html)
     print("ok",im["slug"])
