@@ -1,0 +1,103 @@
+/* ===== Complementos de SEO e leiaute (carregado depois de style.css) ===== */
+
+/* Foto do topo mais leve: 288 KB em vez de 545 KB */
+.hero {
+  background: #0d0d0d url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1400&q=62&auto=format') center/cover no-repeat;
+}
+
+/* Rodapé com cinco colunas (entrou o bloco de endereço) */
+.footer-inner {
+  grid-template-columns: 1.6fr 1fr 1fr 1.2fr 1fr;
+}
+
+.footer-address h4 {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.25rem;
+}
+
+.footer-address p {
+  font-size: 0.8rem;
+  line-height: 1.7;
+  color: var(--gray-light);
+  font-weight: 300;
+  margin-bottom: 0.75rem;
+}
+
+.footer-address a {
+  color: var(--gold-light);
+}
+
+/* Dúvidas frequentes */
+.section-faq {
+  padding: 0 0 7rem;
+  background: var(--dark-2);
+}
+
+.section-faq .section-header {
+  margin-bottom: 3rem;
+}
+
+.faq {
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.faq details {
+  border-bottom: 1px solid var(--border);
+  padding: 1.35rem 0;
+}
+
+.faq summary {
+  font-family: var(--ff-sans);
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--white);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  transition: color var(--transition);
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: '+';
+  font-family: var(--ff-serif);
+  font-size: 1.4rem;
+  color: var(--gold);
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.faq details[open] summary::after {
+  content: '\2013';
+}
+
+.faq summary:hover {
+  color: var(--gold-light);
+}
+
+.faq details p {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--gray-light);
+  font-weight: 300;
+}
+
+@media (max-width: 1024px) {
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 768px) {
+  .footer-inner { grid-template-columns: 1fr; }
+  .section-faq { padding: 0 0 4rem; }
+}
