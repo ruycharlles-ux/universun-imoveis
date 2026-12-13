@@ -1226,3 +1226,14 @@ a { text-decoration: none; color: inherit; }
 .card-price .preco-por { font-size:inherit; }
 .card-badge.badge-red { background:#B3261E; color:#fff; }
 @media (max-width:900px){ .imovel-preco { text-align:left; } }
+
+/* ===== IMÓVEL VENDIDO (tarja só no visual; as fotos originais não mudam) ===== */
+.tarja-vendida { position:absolute; top:50%; left:-15%; width:130%; transform:translateY(-50%) rotate(-12deg); background:rgba(179,38,30,.88); color:#fff; text-align:center; font-family:var(--ff-sans); font-weight:600; letter-spacing:.45em; text-transform:uppercase; font-size:clamp(1.2rem,4vw,2.8rem); padding:.5rem 0; box-shadow:0 4px 18px rgba(0,0,0,.45); border-top:2px solid var(--gold); border-bottom:2px solid var(--gold); pointer-events:none; z-index:3; }
+.card-image .tarja-vendida { font-size:1.3rem; padding:.35rem 0; }
+.mini-vendida { position:relative; display:inline-block; flex:0 0 auto; overflow:hidden; }
+.mini-vendida img { display:block; }
+.mini-vendida::after { content:'Vendida'; position:absolute; left:0; right:0; bottom:0; background:rgba(179,38,30,.88); color:#fff; font-family:var(--ff-sans); font-size:.55rem; font-weight:600; letter-spacing:.15em; text-transform:uppercase; text-align:center; padding:.1rem 0; pointer-events:none; }
+.selo-vendida { display:inline-block; background:var(--gold); color:#0D0D0D; font-family:var(--ff-sans); font-size:.7rem; font-weight:600; letter-spacing:.15em; text-transform:uppercase; padding:.3rem .7rem; margin:0 .4rem .4rem 0; }
+.card-price .selo-vendida { display:block; width:max-content; font-size:.6rem; }
+.aviso-vendido { color:var(--gold) !important; font-size:.85rem !important; border-left:2px solid var(--gold); padding-left:.8rem; }
+.galeria-principal .gal-btn, .galeria-principal .gal-contador { z-index:4; }
