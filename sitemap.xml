@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.universunimoveis.com/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -29,6 +29,36 @@
     <image:image>
       <image:loc>https://imgs1.cdn-imobibrasil.com.br/imagens/imoveis/202503162231542312.jpg</image:loc>
       <image:title>Lote em condomínio fechado, Terras Alphaville, Montes Claros</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.universunimoveis.com/imovel-apartamento-edificio-porto-ibituruna.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://imgs1.cdn-imobibrasil.com.br/imagens/imoveis/202503161933087115.png</image:loc>
+      <image:title>Apartamento 3 quartos, Edifício Porto, Ibituruna, Montes Claros</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.universunimoveis.com/imovel-cobertura-maracana.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://imgs1.cdn-imobibrasil.com.br/imagens/imoveis/20250304212507415.png</image:loc>
+      <image:title>Cobertura 2 quartos, Maracanã, Montes Claros</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://www.universunimoveis.com/imovel-apartamento-cidade-nova.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://imgs1.cdn-imobibrasil.com.br/imagens/imoveis/202507112218312151.jpg</image:loc>
+      <image:title>Apartamento 3 quartos, Cidade Nova, Montes Claros</image:title>
     </image:image>
   </url>
 </urlset>
