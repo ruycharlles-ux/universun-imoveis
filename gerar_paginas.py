@@ -15,7 +15,7 @@ imoveis=[
   og="https://www.universunimoveis.com/fotos/sala-athenas/sala-603-02.jpg"),
  dict(slug="lote-terras-alphaville", codigo="202503",
   titulo="Lote em Condomínio Fechado – Terras Alphaville", local="Residencial Terras Alphaville · Montes Claros – MG",
-  preco="R$ 260.000", preco_de="R$ 300.000", desconto="13%", tipo="Lote em condomínio",
+  preco="R$ 260.000", preco_de="R$ 300.000", desconto="13%", tipo="Lote em condomínio", vendido=True, vendido_txt="Vendido",
   specs=[("Área total","334,80 m²"),("Tipo","Lote residencial"),("Condomínio","Fechado"),("Bairro","Terras Alphaville")],
   desc=["Lote de 334,80 m² no Residencial Terras Alphaville, condomínio fechado em Montes Claros.",
         "Oportunidade para construir sua casa de médio ou alto padrão dentro de condomínio fechado, ou para investir."],
@@ -91,8 +91,8 @@ for im in imoveis:
     if im.get("preco_de"):
         preco_html=f'<span class="selo-desconto">Preço reduzido · -{im["desconto"]}</span><span class="preco-de">De {im["preco_de"]}</span><span class="preco-por">Por {im["preco"]}</span>'
     if vendido:
-        preco_html='<span class="selo-vendida">Vendida</span>'+preco_html
-    tarja='<span class="tarja-vendida" aria-label="Imóvel vendido">VENDIDA</span>' if vendido else ""
+        preco_html=f'<span class="selo-vendida">{im.get("vendido_txt","Vendida")}</span>'+preco_html
+    tarja=f'<span class="tarja-vendida" aria-label="Imóvel vendido">{im.get("vendido_txt","Vendida").upper()}</span>' if vendido else ""
     aviso='<p class="aviso-vendido">Este imóvel já foi vendido. Fale com o corretor para conhecer opções parecidas.</p>' if vendido else ""
     html=(tpl.replace("{{TARJA}}",tarja).replace("{{AVISO_VENDIDO}}",aviso).replace("{{PRECO_HTML}}",preco_html).replace("{{TITULO}}",im["titulo"]).replace("{{LOCAL}}",im["local"]).replace("{{PRECO}}",im["preco"])
       .replace("{{CODIGO}}",im["codigo"]).replace("{{TIPO}}",im["tipo"]).replace("{{SPECS}}",specs).replace("{{DESC}}",desc)
