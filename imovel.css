@@ -48,3 +48,12 @@
 .card-price .preco-por { font-size:inherit; }
 .card-badge.badge-red { background:#B3261E; color:#fff; }
 @media (max-width:900px){ .imovel-preco { text-align:left; } }
+
+/* ===== TABELA DE OPÇÕES (lançamentos) ===== */
+.imovel-desc h2 + .tabela-opcoes, .imovel-desc ul + h2 { margin-top:2.5rem; }
+.tabela-opcoes { overflow-x:auto; margin-bottom:2rem; border:1px solid var(--border); }
+.tabela-opcoes table { width:100%; border-collapse:collapse; font-size:.9rem; }
+.tabela-opcoes th { text-align:left; color:var(--gold); font-weight:500; font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; padding:.8rem 1rem; background:var(--dark-2); }
+.tabela-opcoes td { color:var(--gray-light); padding:.8rem 1rem; border-top:1px solid var(--border); white-space:nowrap; }
+.tabela-opcoes td:first-child { white-space:normal; color:var(--white); }
+.imovel-desc .nota-legal { font-size:.75rem; color:var(--gray); margin-top:1.5rem; }

@@ -61,4 +61,14 @@
       <image:title>Apartamento 3 quartos, Cidade Nova, Montes Claros</image:title>
     </image:image>
   </url>
+  <url>
+    <loc>https://www.universunimoveis.com/imovel-the-palace-royal-vila-mariana.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://www.universunimoveis.com/fotos/the-palace-royal/royal-03-piscina-coberta.jpg</image:loc>
+      <image:title>The Palace Royal, Cyrela, Vila Mariana, São Paulo</image:title>
+    </image:image>
+  </url>
 </urlset>
