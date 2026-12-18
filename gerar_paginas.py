@@ -86,7 +86,7 @@ for im in imoveis:
     thumbs="".join(f'<img src="{f}" alt="Foto {i+1}" loading="lazy" data-i="{i}" />' for i,f in enumerate(im["fotos"]))
     vendido=im.get("vendido",False)
     if vendido:  # tarja VENDIDA só no visual; os arquivos das fotos não mudam
-        thumbs="".join(f'<span class="mini-vendida"><img src="{f}" alt="Foto {i+1}" loading="lazy" data-i="{i}" /></span>' for i,f in enumerate(im["fotos"]))
+        thumbs="".join(f'<span class="mini-vendida{" mini-vendido" if im.get("vendido_txt")=="Vendido" else ""}"><img src="{f}" alt="Foto {i+1}" loading="lazy" data-i="{i}" /></span>' for i,f in enumerate(im["fotos"]))
     preco_html=im["preco"]
     if im.get("preco_de"):
         preco_html=f'<span class="selo-desconto">Preço reduzido · -{im["desconto"]}</span><span class="preco-de">De {im["preco_de"]}</span><span class="preco-por">Por {im["preco"]}</span>'

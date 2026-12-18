@@ -57,3 +57,5 @@
 .tabela-opcoes td { color:var(--gray-light); padding:.8rem 1rem; border-top:1px solid var(--border); white-space:nowrap; }
 .tabela-opcoes td:first-child { white-space:normal; color:var(--white); }
 .imovel-desc .nota-legal { font-size:.75rem; color:var(--gray); margin-top:1.5rem; }
+
+.mini-vendida.mini-vendido::after { content:'Vendido'; }
