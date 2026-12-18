@@ -22,6 +22,32 @@ imoveis=[
   itens=["Condomínio fechado","334,80 m² de área total"],
   fotos=[CDN+"202503162231542312.jpg",CDN+"202503162232032728.jpg"],
   og=CDN+"202503162231542312.jpg"),
+ dict(slug="the-palace-royal-vila-mariana", codigo="CYR-ROYAL",
+  titulo="The Palace Royal – Cyrela", local="Vila Mariana · São Paulo – SP",
+  cidade="São Paulo", uf="SP",
+  preco="A partir de R$ 2,46 mi", tipo="Lançamento Cyrela · Apartamentos de alto padrão",
+  specs=[("Área privativa","134,5 a 358 m²"),("Suítes","2 a 3 suítes"),("Vagas","2 ou 3"),("Entrega prevista","Jan/2029")],
+  desc=["O The Palace Royal é o lançamento da Cyrela na Rua Bartolomeu de Gusmão, na Vila Mariana, em São Paulo. São duas torres residenciais com arquitetura do MCAA Arquitetos e paisagismo de Benedito Abbud, com incorporação e construção Cyrela.",
+        "As plantas vão de 134,5 a 210,5 m², com 2 vagas, e há duplex de 246,5 m² e 358 m² com 3 vagas. Cada apartamento tem hall privativo com elevador e controle de acesso, terraço na suíte master, ponto de churrasqueira a carvão, cozinha ventilada, lavabo e infraestrutura para persianas automatizadas.",
+        "No lazer, piscina coberta com raia de 25 m, spa, piscina descoberta com pool house e solarium, fitness, quadra de tênis, beach tênis, lounge coworking, salão de festas, salão de jogos, brinquedoteca e pet place. O projeto segue a certificação de sustentabilidade AQUA-HQE."],
+  itens=["Hall privativo com elevador","Terraço na suíte master","Piscina coberta com raia de 25 m","Spa e fitness","Quadra de tênis e beach tênis","Lounge coworking","Certificação AQUA-HQE","Preço fechado Cyrela"],
+  extra_html="""<h2>Opções e valores</h2>
+          <div class="tabela-opcoes"><table>
+            <thead><tr><th>Produto</th><th>Área</th><th>Vagas</th><th>Valores</th></tr></thead>
+            <tbody>
+              <tr><td>Torre 1 · 3 suítes ou 4 dorms</td><td>177,5 a 210,5 m²</td><td>2</td><td>R$ 3,14 mi a R$ 3,86 mi</td></tr>
+              <tr><td>Torre 1 · Duplex</td><td>358 m²</td><td>3</td><td>R$ 6,68 mi a R$ 6,84 mi</td></tr>
+              <tr><td>Torre 2</td><td>134,5 a 165 m²</td><td>2</td><td>R$ 2,46 mi a R$ 3,31 mi</td></tr>
+              <tr><td>Torre 2 · Duplex</td><td>246,5 m²</td><td>3</td><td>R$ 4,94 mi</td></tr>
+            </tbody>
+          </table></div>
+          <h2>Como é o pagamento</h2>
+          <p>Cerca de 40% do valor é pago direto à Cyrela até as chaves (entrada, parcelas mensais, anuais e uma parcela nas chaves), corrigido pelo INCC. O saldo, cerca de 60%, pode ser financiado no banco na entrega. ITBI e registro ficam por conta do comprador.</p>
+          <p class="nota-legal">Valores da tabela Cyrela de dezembro/2026, sujeitos a alteração e à disponibilidade das unidades. Imagens são perspectivas ilustradas. Consulte o corretor para a tabela atualizada.</p>""",
+  jsonld_offers={"@type":"AggregateOffer","lowPrice":"2460000","highPrice":"6840000","priceCurrency":"BRL","availability":"https://schema.org/InStock"},
+  jsonld_area={"@type":"QuantitativeValue","minValue":134.5,"maxValue":358,"unitCode":"MTK"},
+  fotos=[f"fotos/the-palace-royal/{n}.jpg" for n in ["royal-03-piscina-coberta","royal-01-fachada","royal-05-apto-177","royal-02-lobby","royal-04-piscina-descoberta","royal-06-fitness","royal-07-quadra-tenis"]],
+  og="https://www.universunimoveis.com/fotos/the-palace-royal/royal-03-piscina-coberta.jpg"),
 ]
 tpl=open("_modelo_imovel.html",encoding="utf-8").read()
 for im in imoveis:
@@ -43,7 +69,7 @@ for im in imoveis:
     aviso='<p class="aviso-vendido">Este imóvel já foi vendido. Fale com o corretor para conhecer opções parecidas.</p>' if vendido else ""
     html=(tpl.replace("{{TARJA}}",tarja).replace("{{AVISO_VENDIDO}}",aviso).replace("{{PRECO_HTML}}",preco_html).replace("{{TITULO}}",im["titulo"]).replace("{{LOCAL}}",im["local"]).replace("{{PRECO}}",im["preco"])
       .replace("{{CODIGO}}",im["codigo"]).replace("{{TIPO}}",im["tipo"]).replace("{{SPECS}}",specs).replace("{{DESC}}",desc)
-      .replace("{{ITENS}}",itens).replace("{{THUMBS}}",thumbs).replace("{{FOTO1}}",im["fotos"][0])
+      .replace("{{ITENS}}",itens).replace("{{EXTRA}}",im.get("extra_html","")).replace("{{THUMBS}}",thumbs).replace("{{FOTO1}}",im["fotos"][0])
       .replace("{{FOTOS_JSON}}",json.dumps(im["fotos"])).replace("{{WA}}",wa))
 
     # --- SEO: canonical, imagem absoluta e dados estruturados ---
@@ -56,13 +82,13 @@ for im in imoveis:
         "url": canonical,
         "description": " ".join(im["desc"]),
         "image": og_image,
-        "offers": {"@type": "Offer", "price": im["preco"].replace("R$ ", "").replace(".", ""),
+        "offers": im.get("jsonld_offers") or {"@type": "Offer", "price": im["preco"].replace("R$ ", "").replace(".", ""),
                    "priceCurrency": "BRL", "availability": "https://schema.org/SoldOut" if vendido else "https://schema.org/InStock"},
         "broker": {"@type": "RealEstateAgent", "name": "Universun Imóveis",
                    "telephone": "+5538999643928", "url": SITE},
-        "address": {"@type": "PostalAddress", "addressLocality": "Montes Claros",
-                    "addressRegion": "MG", "addressCountry": "BR"},
-        "floorSize": {"@type": "QuantitativeValue",
+        "address": {"@type": "PostalAddress", "addressLocality": im.get("cidade", "Montes Claros"),
+                    "addressRegion": im.get("uf", "MG"), "addressCountry": "BR"},
+        "floorSize": im.get("jsonld_area") or {"@type": "QuantitativeValue",
                       "value": im["specs"][0][1].replace(" m²", "").replace(",", "."), "unitCode": "MTK"},
     }, ensure_ascii=False)
     html = (html.replace("{{CANONICAL}}", canonical).replace("{{OG_IMAGE}}", og_image)
